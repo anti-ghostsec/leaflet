@@ -35,13 +35,14 @@ button, select, input { font: inherit; color: inherit; }
 
 /* ---------------------------------------------------------------- toolbar */
 #toolbar {
-  display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
-  min-height: var(--bar-h); padding: 4px 8px; background: var(--chrome); border-bottom: 1px solid var(--line);
-  scrollbar-width: none;
+  display: flex; align-items: center; gap: 4px 2px; flex-wrap: wrap; overflow: hidden; flex: none;
+  min-height: var(--bar-h); padding: 4px 8px 4px 0; background: var(--chrome); border-bottom: 1px solid var(--line);
 }
-#toolbar::-webkit-scrollbar { display: none; }
-.group { display: flex; align-items: center; gap: 2px; padding: 0 4px; flex: none; }
-.group + .group { border-left: 1px solid var(--line); }
+/* In a narrow window the groups go on to another row, so every button stays
+   in reach. The line between two groups is each one's left edge, one pixel
+   out, so the first of a row has its line outside the toolbar. */
+.group { display: flex; align-items: center; gap: 2px; padding: 0 4px 0 6px; margin-left: -1px; flex: none; max-width: 100%;
+  border-left: 1px solid var(--line); }
 .spacer + .group { border-left: none; }
 .spacer { flex: 1 1 auto; min-width: 8px; }
 body.empty .needs-file, body:not(.pdf) .pdf-only, body:not(.doc) .doc-only { display: none; }
@@ -76,7 +77,8 @@ select { padding-right: 2px; }
 
 /* classic: bevelled buttons and sunken fields */
 [data-theme="classic"] #toolbar { border-bottom: 1px solid #808080; box-shadow: inset 0 -1px #fff; }
-[data-theme="classic"] .group + .group { border-left: 1px solid #808080; box-shadow: -1px 0 #fff; }
+[data-theme="classic"] .group { border-left: 1px solid #808080; box-shadow: -1px 0 #fff; }
+[data-theme="classic"] .spacer + .group { border-left: none; box-shadow: none; }
 [data-theme="classic"] #toolbar button:hover { box-shadow: inset -1px -1px #808080, inset 1px 1px #fff; }
 [data-theme="classic"] #toolbar button:active, [data-theme="classic"] #toolbar button.on {
   box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; background: #d4d4d4; border-color: transparent; }
@@ -183,7 +185,7 @@ select { padding-right: 2px; }
 #outline .empty { color: var(--muted); padding: 6px; }
 
 /* ---------------------------------------------------------------- popups and dialogs */
-.popup { position: fixed; z-index: 20; min-width: 200px; width: max-content; max-width: min(420px, calc(100vw - 8px)); padding: 4px; background: var(--chrome); border: 1px solid var(--line);
+.popup { position: fixed; z-index: 20; min-width: 200px; width: max-content; max-width: min(420px, calc(100vw - 8px)); max-height: calc(100vh - 8px); overflow-y: auto; padding: 4px; background: var(--chrome); border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 2px); box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 [data-theme="classic"] .popup { border: none; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff; padding: 3px; }
 .popup button { width: 100%; justify-content: flex-start !important; height: 28px !important; padding: 0 10px !important; }
